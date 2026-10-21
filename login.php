@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stored = $u['mot_de_passe'];
         if (str_starts_with($stored, '$2y$') || str_starts_with($stored, '$argon')) {
             $ok = password_verify($pass, $stored);
-        } elseif (hash_equals($stored, $pass)) {          // legacy plain-text password from the old app
+        } elseif (hash_equals($stored, $pass)) {         
             $ok = true;
             db()->prepare('UPDATE utilisateur SET mot_de_passe=? WHERE id_utilisateur=?')
                 ->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id_utilisateur']]);
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Login · Cabinet Medical</title><link rel="stylesheet" href="assets/css/style.css"></head>
 <body class="login-page">
   <form class="login-card" method="post" autocomplete="off">
-    <div class="login-logo">⚕️</div>
+    <div class="login-logo"></div>
     <h2>Cabinet Medical</h2>
     <p class="muted">Sign in to manage your practice</p>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>

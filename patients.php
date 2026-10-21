@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $old = $pdo->prepare('SELECT * FROM patient WHERE id_patient=?'); $old->execute([$id]); $old = $old->fetch();
                 $pdo->prepare('UPDATE patient SET nom=?,prenom=?,date_naissance=?,adress=?,telephone=?,groupe_sanguin=?,allergies=?,antecedents=? WHERE id_patient=?')
                     ->execute([...$vals, $id]);
-                // Record every modified field in the "historique" table
+                
                 $log = $pdo->prepare('INSERT INTO historique (date_modification,champ_modifie,ancienne_valeur,nouvelle_valeur,id_patient) VALUES (CURDATE(),?,?,?,?)');
                 foreach ($fields as $i => $f) {
                     if ((string)($old[$f] ?? '') !== (string)($vals[$i] ?? '')) $log->execute([$f, $old[$f], $vals[$i], $id]);
@@ -41,12 +41,12 @@ $st->execute(["%$q%"]);
 $patients = $st->fetchAll();
 
 $pageTitle = 'Patients'; $active = 'patients';
-$topActions = '<button class="btn btn-primary" data-open-modal="pModal" data-title="New patient" data-action="add">＋ Add patient</button>';
+$topActions = '<button class="btn btn-primary" data-open-modal="pModal" data-title="New patient" data-action="add"> Add patient</button>';
 require __DIR__ . '/includes/header.php';
 $groups = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
 ?>
 <div class="card">
-  <div class="toolbar"><input type="search" placeholder="🔍 Search by name or phone…" data-filter="pTable" value="<?= e($q) ?>"></div>
+  <div class="toolbar"><input type="search" placeholder="Search by name or phone…" data-filter="pTable" value="<?= e($q) ?>"></div>
   <div class="table-wrap"><table id="pTable">
     <thead><tr><th>#</th><th>Name</th><th>Birth date</th><th>Phone</th><th>Blood</th><th>Allergies</th><th></th></tr></thead>
     <tbody>

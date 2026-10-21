@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $list = $pdo->query('SELECT id_utilisateur,nom,prenom,login,role FROM utilisateur ORDER BY nom')->fetchAll();
 $pageTitle = 'Users'; $active = 'users';
-$topActions = '<button class="btn btn-primary" data-open-modal="uModal" data-title="New user" data-action="add">＋ Add user</button>';
+$topActions = '<button class="btn btn-primary" data-open-modal="uModal" data-title="New user" data-action="add"> Add user</button>';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="card"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead><tbody>

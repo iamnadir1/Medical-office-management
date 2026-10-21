@@ -4,12 +4,12 @@ require __DIR__ . '/includes/header.php';
 $pdo = db();
 $count = fn($sql) => (int)$pdo->query($sql)->fetchColumn();
 $stats = [
-  ['🧑‍🤝‍🧑', 'Patients',               $count('SELECT COUNT(*) FROM patient')],
-  ['📅', "Today's appointments",   $count("SELECT COUNT(*) FROM rendezvous WHERE DATE(date_heur)=CURDATE() AND status<>'Cancelled'")],
-  ['🩺', 'Consultations',          $count('SELECT COUNT(*) FROM consultation')],
-  ['📝', 'Prescriptions',          $count('SELECT COUNT(*) FROM ordonnance')],
-  ['📄', 'Certificates',           $count('SELECT COUNT(*) FROM certificat')],
-  ['💊', 'Medications',            $count('SELECT COUNT(*) FROM medicament')],
+  ['', 'Patients',               $count('SELECT COUNT(*) FROM patient')],
+  ['', "Today's appointments",   $count("SELECT COUNT(*) FROM rendezvous WHERE DATE(date_heur)=CURDATE() AND status<>'Cancelled'")],
+  ['', 'Consultations',          $count('SELECT COUNT(*) FROM consultation')],
+  ['', 'Prescriptions',          $count('SELECT COUNT(*) FROM ordonnance')],
+  ['', 'Certificates',           $count('SELECT COUNT(*) FROM certificat')],
+  ['', 'Medications',            $count('SELECT COUNT(*) FROM medicament')],
 ];
 $today = $pdo->query("SELECT r.*, CONCAT(p.nom,' ',p.prenom) AS patient FROM rendezvous r JOIN patient p ON p.id_patient=r.id_patient
          WHERE DATE(r.date_heur)=CURDATE() ORDER BY r.date_heur")->fetchAll();
@@ -25,13 +25,13 @@ $recent = $pdo->query("SELECT c.*, CONCAT(p.nom,' ',p.prenom) AS patient FROM co
 </div>
 
 <div class="top-actions" style="margin-bottom:18px">
-  <a class="btn btn-primary" href="patients.php?new=1">＋ New patient</a>
-  <a class="btn btn-outline" href="appointments.php?new=1">＋ New appointment</a>
-  <a class="btn btn-outline" href="consultations.php?new=1">＋ New consultation</a>
+  <a class="btn btn-primary" href="patients.php?new=1"> New patient</a>
+  <a class="btn btn-outline" href="appointments.php?new=1"> New appointment</a>
+  <a class="btn btn-outline" href="consultations.php?new=1"> New consultation</a>
 </div>
 
 <div class="grid two">
-  <div class="card"><h3>📅 Today's appointments</h3>
+  <div class="card"><h3> Today's appointments</h3>
     <?php if (!$today): ?><p class="empty">No appointments today.</p><?php else: ?>
     <div class="table-wrap"><table><tbody>
     <?php foreach ($today as $r): ?>
@@ -43,7 +43,7 @@ $recent = $pdo->query("SELECT c.*, CONCAT(p.nom,' ',p.prenom) AS patient FROM co
       <tr><td><?= date('d/m/Y H:i', strtotime($r['date_heur'])) ?></td><td><?= e($r['patient']) ?></td></tr>
     <?php endforeach; ?></tbody></table></div><?php endif; ?>
   </div>
-  <div class="card"><h3>🩺 Recent consultations</h3>
+  <div class="card"><h3> Recent consultations</h3>
     <?php if (!$recent): ?><p class="empty">No consultations yet.</p><?php else: ?>
     <div class="table-wrap"><table><tbody>
     <?php foreach ($recent as $c): ?>

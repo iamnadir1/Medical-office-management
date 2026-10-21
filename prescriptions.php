@@ -37,7 +37,7 @@ $cons = $pdo->query("SELECT c.id_consultation, c.date_consultation, CONCAT(p.nom
 $medList = $pdo->query('SELECT * FROM medicament ORDER BY nom')->fetchAll();
 
 $pageTitle = 'Prescriptions'; $active = 'prescriptions';
-$topActions = '<button class="btn btn-primary" data-open-modal="oModal">＋ New prescription</button>';
+$topActions = '<button class="btn btn-primary" data-open-modal="oModal"> New prescription</button>';
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="card">
@@ -48,7 +48,7 @@ require __DIR__ . '/includes/header.php';
     <td><a href="patient_history.php?id=<?= $o['id_patient'] ?>"><?= e($o['patient_name']) ?></a></td>
     <td><?= e($o['meds']) ?></td><td><?= $o['duree_traitement'] ? (int)$o['duree_traitement'] . ' days' : '—' ?></td>
     <td class="actions">
-      <a class="btn btn-sm btn-outline" target="_blank" href="print.php?type=ordonnance&id=<?= $o['id_ordonnance'] ?>">🖨 Print</a>
+      <a class="btn btn-sm btn-outline" target="_blank" href="print.php?type=ordonnance&id=<?= $o['id_ordonnance'] ?>"> Print</a>
       <form method="post" data-confirm="Delete this prescription?"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id_ordonnance" value="<?= $o['id_ordonnance'] ?>"><button class="btn btn-sm btn-danger">Delete</button></form>
     </td></tr>
   <?php endforeach; if (!$list) echo '<tr><td colspan="5" class="empty">No prescriptions yet.</td></tr>'; ?>
@@ -66,7 +66,7 @@ require __DIR__ . '/includes/header.php';
     </div>
     <label style="margin-bottom:6px">Medications *</label>
     <div id="medRows"></div>
-    <button type="button" class="btn btn-sm btn-outline" id="addMedRow">＋ Add medication</button>
+    <button type="button" class="btn btn-sm btn-outline" id="addMedRow"> Add medication</button>
     <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn btn-primary">Save &amp; print</button></div>
   </form>
   <template id="medRowTpl"><div class="med-row">

@@ -55,7 +55,7 @@ if ($type === 'ordonnance') {
 <html lang="en"><head><meta charset="UTF-8"><title><?= e($title ?: 'Print') ?></title><link rel="stylesheet" href="assets/css/style.css"></head>
 <body>
 <?php if (!$patient): ?><div class="print-sheet"><p>Document not found.</p></div><?php else: ?>
-<div class="print-bar no-print"><button class="btn btn-primary" onclick="window.print()">🖨 Print</button><button class="btn btn-outline" onclick="window.close();history.back()">← Back</button></div>
+<div class="print-bar no-print"><button class="btn btn-primary" onclick="window.print()"> Print</button><button class="btn btn-outline" onclick="window.close();history.back()">← Back</button></div>
 <div class="print-sheet">
   <div class="print-head"><h2><?= e(CLINIC_NAME) ?></h2><?= e(CLINIC_ADDRESS) ?><br>Tel: <?= e(CLINIC_PHONE) ?></div>
   <div class="print-title"><?= e($title) ?></div>

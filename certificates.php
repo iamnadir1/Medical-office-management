@@ -32,7 +32,7 @@ $topActions = '<button class="btn btn-primary" data-open-modal="kModal">＋ New 
 require __DIR__ . '/includes/header.php';
 ?>
 <div class="card">
-  <div class="toolbar"><input type="search" placeholder="🔍 Search…" data-filter="kTable"></div>
+  <div class="toolbar"><input type="search" placeholder=" Search…" data-filter="kTable"></div>
   <div class="table-wrap"><table id="kTable"><thead><tr><th>Date</th><th>Patient</th><th>Type</th><th>Period</th><th>Reason</th><th></th></tr></thead><tbody>
   <?php foreach ($list as $c): ?>
     <tr data-row><td><?= date('d/m/Y', strtotime($c['date_emission'])) ?></td>
@@ -41,7 +41,7 @@ require __DIR__ . '/includes/header.php';
     <td><?= $c['date_debut'] ? date('d/m/Y', strtotime($c['date_debut'])) . ' → ' . date('d/m/Y', strtotime($c['date_fin'])) : '—' ?></td>
     <td><?= e(mb_strimwidth($c['contenu'] ?? '', 0, 60, '…')) ?></td>
     <td class="actions">
-      <a class="btn btn-sm btn-outline" target="_blank" href="print.php?type=certificate&id=<?= $c['id_certificat'] ?>">🖨 Print</a>
+      <a class="btn btn-sm btn-outline" target="_blank" href="print.php?type=certificate&id=<?= $c['id_certificat'] ?>"> Print</a>
       <form method="post" data-confirm="Delete this certificate?"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id_certificat" value="<?= $c['id_certificat'] ?>"><button class="btn btn-sm btn-danger">Delete</button></form>
     </td></tr>
   <?php endforeach; if (!$list) echo '<tr><td colspan="6" class="empty">No certificates yet.</td></tr>'; ?>

@@ -3,15 +3,15 @@ require_once __DIR__ . '/init.php';
 require_login();
 check_csrf();
 $nav = [
-  'index'         => ['Dashboard',     '🏠'],
-  'patients'      => ['Patients',      '🧑‍🤝‍🧑'],
-  'appointments'  => ['Appointments',  '📅'],
-  'consultations' => ['Consultations', '🩺'],
-  'prescriptions' => ['Prescriptions', '📝'],
-  'certificates'  => ['Certificates',  '📄'],
-  'medicaments'   => ['Medications',   '💊'],
+  'index'         => ['Dashboard',     ],
+  'patients'      => ['Patients',      ],
+  'appointments'  => ['Appointments',  ],
+  'consultations' => ['Consultations', ],
+  'prescriptions' => ['Prescriptions', ],
+  'certificates'  => ['Certificates',  ],
+  'medicaments'   => ['Medications',   ],
 ];
-if ($_SESSION['user']['role'] === 'admin') $nav['users'] = ['Users', '🔐'];
+if ($_SESSION['user']['role'] === 'admin') $nav['users'] = ['Users', ];
 ?><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +22,7 @@ if ($_SESSION['user']['role'] === 'admin') $nav['users'] = ['Users', '🔐'];
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
-  <div class="brand">⚕️ <span>Cabinet Medical</span></div>
+  <div class="brand"> <span>Cabinet Medical</span></div>
   <nav>
     <?php foreach ($nav as $key => [$label, $icon]): ?>
       <a href="<?= $key ?>.php" class="<?= ($active ?? '') === $key ? 'active' : '' ?>"><?= $icon ?> <span><?= $label ?></span></a>

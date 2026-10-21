@@ -40,7 +40,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="card">
   <div class="toolbar">
-    <input type="search" placeholder="🔍 Search…" data-filter="rTable">
+    <input type="search" placeholder=" Search…" data-filter="rTable">
     <select data-filter-select="rTable"><option value="">All statuses</option><?php foreach ($statuses as $s) echo "<option>$s</option>"; ?></select>
   </div>
   <div class="table-wrap"><table id="rTable">
