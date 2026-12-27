@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?><!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login · Cabinet Medical</title><link rel="stylesheet" href="assets/css/style.css"></head>
+<title>Login ·  Medical Office</title><link rel="stylesheet" href="assets/css/style.css"></head>
 <body class="login-page">
   <form class="login-card" method="post" autocomplete="off">
     <div class="login-logo"></div>
