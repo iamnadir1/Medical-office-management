@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="login-page">
   <form class="login-card" method="post" autocomplete="off">
     <div class="login-logo"></div>
-    <h2>Cabinet Medical</h2>
+    <h2> Medical Office</h2>
     <p class="muted">Sign in to manage your practice</p>
     <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
     <?= csrf_field() ?>
