@@ -19,14 +19,14 @@ history
 . User Management: Admin-only account and role management 
 . Printing: Print-ready prescriptions, medical certificates, work leave, and complete patient histories 
 
-##  Technology Stack
+# Technology Stack
 
 # Web application
 
-. Backend: PHP  with PDO for database access
+. Backend: PHP 
 . Database: MySQL 
 . Frontend: HTML5, CSS3, and JavaScript
-. Web server: Apache
+. Web server: PHP's built-in development server
 
 ### Original desktop application
 
@@ -44,26 +44,45 @@ history
 4. For a `GET` request, the page retrieves data from MySQL and renders the HTML view.
 5. JavaScript adds client-side interactions in the browser.
 
-# Interface Behaviour
-
-. Reusable pop-up forms: Add and edit actions use the same form, with JavaScript filling the fields for editing.
-. Live search and filters: Search results update by hiding non-matching table rows without a full page reload.
-. Delete confirmation: Deletion actions ask for confirmation.
-. Dynamic prescription form: Users can add multiple medication rows.
-. Consultation form: Selecting an appointment automatically selects its patient.
-
 # Roles and Access
 
 . admin : All modules, including user management 
 . doctor : All modules except user management 
 . secretary : All modules except user management 
 
-# Typical Workflow
+# Requirements
 
-1. Register a patient from **Patients**.
-2. Schedule a visit from **Appointments**.
-3. Start the consultation from the appointment, record the diagnosis, and save it. The appointment is marked as completed.
-4. Create a prescription from the consultation, add medications and dosage instructions, and save or print it.
-5. Create a medical certificate or work-leave document and save or print it.
-6. Open the patient's history to review the record or print the full history.
+- PHP 8 or newer with the PDO MySQL extension enabled
+- MySQL or MariaDB
+- Apache or another compatible PHP web server
+- A modern web browser
+
+XAMPP or WAMP can provide a local development environment.
+
+# Place the Project on the Web Server
+
+1. Copy the project folder into the web server's document directory, such as `htdocs` or `www`.
+2. Create a `sessions` folder inside the project.
+3. Ensure the web server has permission to write to that folder.
+
+# Security
+
+The web version includes the following security measures:
+
+- Prepared statements with PDO to help prevent SQL injection.
+- CSRF tokens on form submissions.
+- **Escaped output** to help prevent cross-site scripting (XSS).
+- Password hashing with PHP's `password_hash()` function.
+- Session ID regeneration at login.
+- Role-based restriction of the user management page to administrators.
+
+# Java Desktop Version to Web Version
+
+The web application was developed from a desktop project that I originally built using **Java Swing in NetBeans**. During the migration, I adapted the application's workflows and functionality to a browser-based PHP application.
+
+This project demonstrates experience with both desktop and web application development, relational database integration, and adapting an existing application's functionality to a different technology stack.
+
+
+
+
 
